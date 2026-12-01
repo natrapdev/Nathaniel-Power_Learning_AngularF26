@@ -5,9 +5,10 @@ import { FlightListItemEvent } from './flight-list-item-event';
 import { FlightRoutePipe } from '../pipes/flight-route-pipe';
 import { FlightStatusPipe } from '../pipes/flight-status-pipe';
 import { Highlight } from '../directives/highlight';
+import { ConfirmDelete } from '../directives/confirm-delete';
 
 @Component({
-  imports: [RouterLink, FlightRoutePipe, FlightStatusPipe, Highlight],
+  imports: [RouterLink, FlightRoutePipe, FlightStatusPipe, Highlight, ConfirmDelete],
   selector: 'app-flight-list-item',
   styleUrl: './flight-list-item.css',
   templateUrl: './flight-list-item.html',
@@ -20,6 +21,10 @@ export class FlightListItem {
   flightClicked(event: MouseEvent): void {
     event.preventDefault();
 
+    this.flightRightClicked()
+  }
+
+  flightRightClicked() {
     let id = this.flight().id;
 
     if (!id) {

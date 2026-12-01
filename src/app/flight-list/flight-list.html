@@ -8,6 +8,7 @@
     @for (flight of flightList(); track flight.id) {
       <app-flight-list-item
         [flight]="flight"
+        appConfirmDelete
         (rightClicked)="onFlightRightClicked($event)"/>
     } @empty {
       <p>No flights to show yet.</p>

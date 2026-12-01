@@ -1,4 +1,4 @@
-<div class="flight-card" (contextmenu)="flightClicked($event)" appHighlight>
+<div class="flight-card" appHighlight appConfirmDelete (deleteConfirmed)="flightRightClicked()">
   <h2>{{ flight().airline.name }} {{ flight().flight.iata }}</h2>
   <h3>Route: {{ flight().departure.iata | flightRoute:flight().arrival.iata }}</h3>
   <p class="badge">{{ flight().flight_status | flightStatus:'long' }}</p>

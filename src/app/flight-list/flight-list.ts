@@ -4,9 +4,10 @@ import { FlightListItemEvent } from '../flight-list-item/flight-list-item-event'
 import { FlightService } from '../services/flight';
 import { FlightApiService } from '../services/flight-api';
 import { LoadingService } from '../services/loading/loading-service';
+import { ConfirmDelete } from '../directives/confirm-delete';
 
 @Component({
-  imports: [FlightListItem],
+  imports: [FlightListItem, ConfirmDelete],
   selector: 'app-flight-list',
   styleUrl: './flight-list.css',
   templateUrl: './flight-list.html',
