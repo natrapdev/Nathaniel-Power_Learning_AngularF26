@@ -4,7 +4,10 @@
   </h2>
 
   <label>Flight Date:</label>
-  <input #firstField formControlName="flight_date" type="date" />
+  <input #firstField
+         formControlName="flight_date"
+         type="date"
+         [appHighlight]="flightForm.controls.flight_date.invalid ? '#fcb3b3' : ''" />
   @if (flightForm.controls.flight_date.touched && flightForm.controls.flight_date.hasError('required')) {
     <p class="error">Flight date is required.</p>
   }
@@ -23,7 +26,8 @@
     <legend>Airline Info</legend>
 
     <label>Airline Name:</label>
-    <input formControlName="name" type="text" />
+    <input formControlName="name" type="text"
+           [appHighlight]="flightForm.get('airline.name')?.invalid ? '#fcb3b3' : ''" />
     @if (flightForm.get('airline.name')?.touched && flightForm.get('airline.name')?.hasError('required')) {
       <p class="error">Airline name is required.</p>
     }
@@ -32,7 +36,9 @@
     }
 
     <label>Airline IATA Code:</label>
-    <input formControlName="iata" type="text" />
+    <input formControlName="iata" type="text"
+           [appHighlight]="flightForm.get('airline.iata')?.invalid ? '#fcb3b3' : ''"
+    />
     @if (flightForm.get('airline.iata')?.touched && flightForm.get('airline.iata')?.hasError('required')) {
       <p class="error">Airline IATA code is required.</p>
     } @else if (flightForm.get('airline.iata')?.touched && flightForm.get('airline.iata')?.hasError('minlength')) {
@@ -47,7 +53,9 @@
     <input formControlName="number" type="text" />
 
     <label>Flight IATA Code:</label>
-    <input formControlName="iata" type="text" />
+    <input formControlName="iata" type="text"
+           [appHighlight]="flightForm.get('flight.iata')?.invalid ? '#fcb3b3' : ''"
+    />
     @if (flightForm.get('flight.iata')?.touched && flightForm.get('flight.iata')?.hasError('minlength')) {
       <p class="error">IATA must be at least 2 characters long.</p>
     }
@@ -57,20 +65,26 @@
     <legend>Departure Details</legend>
 
     <label>Departure Airport:</label>
-    <input formControlName="airport" type="text" />
+    <input formControlName="airport" type="text"
+           [appHighlight]="flightForm.get('departure.airport')?.invalid ? '#fcb3b3' : ''"
+    />
     @if (flightForm.get('departure.airport')?.touched && flightForm.get('departure.airport')?.hasError('required')) {
       <p class="error">Departure airport is required.</p>
     }
 
     <label>Departure IATA:</label>
-    <input formControlName="iata" type="text" />
+    <input formControlName="iata" type="text"
+           [appHighlight]="flightForm.get('departure.iata')?.invalid ? '#fcb3b3' : ''"
+    />
     @if (flightForm.get('departure.iata')?.touched && flightForm.get('departure.iata')?.hasError('minlength')) {
       <p class="error">IATA must be at least 2 characters long.</p>
     }
 
     <label>Scheduled Departure:</label>
-    <input formControlName="scheduled" type="datetime-local" />
-    @if (flightForm.get('departure.iata')?.touched && flightForm.get('departure.iata')?.hasError('required')) {
+    <input formControlName="scheduled" type="datetime-local"
+           [appHighlight]="flightForm.get('departure.scheduled')?.invalid ? '#fcb3b3' : ''"
+    />
+    @if (flightForm.get('departure.scheduled')?.touched && flightForm.get('departure.scheduled')?.hasError('required')) {
       <p class="error">Flight date is required.</p>
     }
   </fieldset>
@@ -79,20 +93,26 @@
     <legend>Arrival Details</legend>
 
     <label>Arrival Airport:</label>
-    <input formControlName="airport" type="text" />
+    <input formControlName="airport" type="text"
+           [appHighlight]="flightForm.get('arrival.airport')?.invalid ? '#fcb3b3' : ''"
+    />
     @if (flightForm.get('arrival.airport')?.touched && flightForm.get('arrival.airport')?.hasError('required')) {
       <p class="error">Arrival airport is required.</p>
     }
 
     <label>Arrival IATA:</label>
-    <input formControlName="iata" type="text" />
+    <input formControlName="iata" type="text"
+           [appHighlight]="flightForm.get('arrival.iata')?.invalid ? '#fcb3b3' : ''"
+    />
     @if (flightForm.get('arrival.iata')?.touched && flightForm.get('arrival.iata')?.hasError('minlength')) {
       <p class="error">IATA must be at least 2 characters long.</p>
     }
 
     <label>Scheduled Arrival:</label>
-    <input formControlName="scheduled" type="datetime-local" />
-    @if (flightForm.get('arrival.iata')?.touched && flightForm.get('arrival.iata')?.hasError('required')) {
+    <input formControlName="scheduled" type="datetime-local"
+           [appHighlight]="flightForm.get('arrival.scheduled')?.invalid ? '#fcb3b3' : ''"
+    />
+    @if (flightForm.get('arrival.scheduled')?.touched && flightForm.get('arrival.scheduled')?.hasError('required')) {
       <p class="error">Flight date is required.</p>
     }
   </fieldset>

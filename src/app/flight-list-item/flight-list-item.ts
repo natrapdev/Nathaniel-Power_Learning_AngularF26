@@ -4,9 +4,10 @@ import { RouterLink } from '@angular/router';
 import { FlightListItemEvent } from './flight-list-item-event';
 import { FlightRoutePipe } from '../pipes/flight-route-pipe';
 import { FlightStatusPipe } from '../pipes/flight-status-pipe';
+import { Highlight } from '../directives/highlight';
 
 @Component({
-  imports: [RouterLink, FlightRoutePipe, FlightStatusPipe],
+  imports: [RouterLink, FlightRoutePipe, FlightStatusPipe, Highlight],
   selector: 'app-flight-list-item',
   styleUrl: './flight-list-item.css',
   templateUrl: './flight-list-item.html',

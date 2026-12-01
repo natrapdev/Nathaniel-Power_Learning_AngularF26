@@ -4,9 +4,10 @@ import { FlightService } from '../services/flight';
 import { Router } from '@angular/router';
 import { noWhitespaceValidator } from './flight-whitespace-validator';
 import { flightDateValidator } from './flight-date-validator';
+import { Highlight } from '../directives/highlight';
 
 @Component({
-  imports: [FormsModule, ReactiveFormsModule],
+  imports: [FormsModule, ReactiveFormsModule, Highlight],
   selector: 'app-flight-form',
   styleUrl: './flight-form.css',
   templateUrl: './flight-form.html',
