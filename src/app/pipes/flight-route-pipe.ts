@@ -9,6 +9,6 @@ export class FlightRoutePipe implements PipeTransform {
     arrivalIata: string | null | undefined,
   ): string {
     if (!departureIata || !arrivalIata) return 'Route Unavailable';
-    return `${departureIata.toUpperCase()} ➔ ${arrivalIata.toUpperCase()}`;
+    return `${departureIata.toUpperCase()} to ${arrivalIata.toUpperCase()}`;
   }
 }

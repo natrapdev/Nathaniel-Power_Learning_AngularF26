@@ -1,0 +1,24 @@
+.flight-detail {
+  max-width: 720px;
+  margin: 24px auto;
+}
+
+.save-icon-btn {
+  margin-left: auto;
+}
+
+.status-chips {
+  margin: 12px 0 16px;
+}
+
+.flight-actions {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+}
+
+@media (max-width: 600px) {
+  .route-info {
+    grid-template-columns: 1fr;
+  }
+}

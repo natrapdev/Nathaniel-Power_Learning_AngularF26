@@ -99,3 +99,15 @@ User-generated information is stored in `localStorage`. Saved flights, filters, 
 ## Angular Material
 ### HEX colour
 I choose `#1991CF` as my HEX colour, as that is the colour of the sky, fitting the theme of flying.
+
+### Used components
+| # | Component              | Location                             |
+|:--|:-----------------------|:-------------------------------------|
+| 1 | mat-toolbar            | app.html                             | 
+| 2 | matButton              | app.html, flight-form, flight-detail |
+| 3 | mat-icon               | app.html, flight-detail.html         |
+| 4 | mat-card               | flight-detail                        |
+| 5 | mat-select, mat-option | flight-list                          |
+| 6 | mat-chip-set, mat-chip | flight-detail                        |
+| 7 | mat-divider            | flight-detail                        |
+| 8 | matTooltip             | flight-detail                        |

@@ -14,6 +14,8 @@ export class FlightStatusPipe implements PipeTransform {
           return 'Scheduled';
         case 'landed':
           return 'Landed';
+        case 'cancelled':
+          return 'Cancelled';
         default:
           return status;
       }

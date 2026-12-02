@@ -10,6 +10,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import { FlightStatusPipe } from '../pipes/flight-status-pipe';
 
 
 @Component({
@@ -21,6 +22,7 @@ import { MatButtonModule } from '@angular/material/button';
     MatInputModule,
     MatSelectModule,
     MatButtonModule,
+    FlightStatusPipe,
   ],
   selector: 'app-flight-form',
   styleUrl: './flight-form.css',
@@ -37,6 +39,8 @@ export class FlightForm {
   isEditMode = computed(() => !!this.id());
 
   firstField = viewChild<ElementRef>('firstField');
+
+  statuses = ['scheduled', 'active', 'cancelled', 'landed'];
 
   constructor() {
     // This belongs in afterNextRender because element is not accessible during component initialization until it is rendered.

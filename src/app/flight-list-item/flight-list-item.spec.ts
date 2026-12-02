@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AirlineListItem } from './flight-list-item';
+import { FlightListItem } from './flight-list-item';
 
-describe('AirlineListItem', () => {
-  let component: AirlineListItem;
-  let fixture: ComponentFixture<AirlineListItem>;
+describe('FlightListItem', () => {
+  let component: FlightListItem;
+  let fixture: ComponentFixture<FlightListItem>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AirlineListItem],
+      imports: [FlightListItem],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AirlineListItem);
+    fixture = TestBed.createComponent(FlightListItem);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

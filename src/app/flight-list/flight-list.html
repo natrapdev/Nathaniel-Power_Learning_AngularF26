@@ -10,7 +10,7 @@
         [flight]="flight"
         appConfirmDelete
         [highlightColor]="flight.flight_status === 'active' ? '#7b90d4' : '#dbeafe'"
-        (rightClicked)="onFlightRightClicked($event)"/>
+        (rightClicked)="onFlightRightClicked($event)" />
     } @empty {
       <p>No flights to show yet.</p>
     }
@@ -18,22 +18,23 @@
 
   <h2>{{ filterType() }} Flights ({{ filteredFlightCount() }})</h2>
 
-  <label for="status-filter">Filter by status:</label>
-  <select id="status-filter" [ngModel]="filterType()" (ngModelChange)="onFilterChange($event)">
-    <option value="active">Active</option>
-    <option value="scheduled">Scheduled</option>
-    <option value="landed">Landed</option>
-    <option value="cancelled">Cancelled</option>
-    <option value="incident">Incident</option>
-    <option value="diverted">Diverted</option>
-  </select>
+  <mat-form-field>
+    <mat-label>Filter by status</mat-label>
+    <mat-select [ngModel]="filterType()" (ngModelChange)="onFilterChange($event)">
+      <mat-option value="active">Active</mat-option>
+      <mat-option value="scheduled">Scheduled</mat-option>
+      <mat-option value="landed">Landed</mat-option>
+      <mat-option value="cancelled">Cancelled</mat-option>
+      <mat-option value="incident">Incident</mat-option>
+    </mat-select>
+  </mat-form-field>
 
   <div class="filtered-flight-list">
     @for (filteredFlight of filteredFlightList(); track filteredFlight.id) {
       <app-flight-list-item
         [flight]="filteredFlight"
         [highlightColor]="filteredFlight.flight_status === 'active' ? '#7b90d4' : '#dbeafe'"
-        (rightClicked)="onFlightRightClicked($event)"/>
+        (rightClicked)="onFlightRightClicked($event)" />
     } @empty {
       <p>No {{ filterType() }} flights to show yet.</p>
     }

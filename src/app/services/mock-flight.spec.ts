@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { MockAirline } from './mock-flight';
+import { MockFlightService } from './mock-flight';
 
 describe('MockAirline', () => {
-  let service: MockAirline;
+  let service: MockFlightService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(MockAirline);
+    service = TestBed.inject(MockFlightService);
   });
 
   it('should be created', () => {

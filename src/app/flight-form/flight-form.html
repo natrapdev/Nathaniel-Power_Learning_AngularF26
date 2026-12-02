@@ -18,12 +18,9 @@
   <mat-form-field appearance="outline">
     <mat-label>Flight Status</mat-label>
     <mat-select formControlName="flight_status">
-      <mat-option value="scheduled">Scheduled</mat-option>
-      <mat-option value="active">Active</mat-option>
-      <mat-option value="cancelled">Cancelled</mat-option>
-      <mat-option value="incident">Incident</mat-option>
-      <mat-option value="landed">Landed</mat-option>
-      <mat-option value="diverted">Diverted</mat-option>
+      @for (s of statuses; track s) {
+        <mat-option [value]="s">{{ s | flightStatus }}</mat-option>
+      }
     </mat-select>
   </mat-form-field>
 

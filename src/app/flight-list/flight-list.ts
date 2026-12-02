@@ -8,9 +8,19 @@ import { ConfirmDelete } from '../directives/confirm-delete';
 import { SavedFlights } from '../services/saved-flights';
 import { Flight } from '../shared/models/flight';
 import { FormsModule } from '@angular/forms';
+import { MatFormField, MatLabel } from '@angular/material/input';
+import { MatOption, MatSelect } from '@angular/material/select';
 
 @Component({
-  imports: [FlightListItem, ConfirmDelete, FormsModule],
+  imports: [
+    FlightListItem,
+    ConfirmDelete,
+    FormsModule,
+    MatFormField,
+    MatLabel,
+    MatSelect,
+    MatOption,
+  ],
   selector: 'app-flight-list',
   styleUrl: './flight-list.css',
   templateUrl: './flight-list.html',

@@ -15,7 +15,7 @@ import { ConfirmDelete } from '../directives/confirm-delete';
   hostDirectives: [
     {
       directive: Highlight,
-      inputs: ['appHighlight: highlightColor']
+      inputs: ['appHighlight: highlightColor'],
     },
   ],
 })
@@ -26,7 +26,6 @@ export class FlightListItem {
 
   flightRightClicked() {
     let id = this.flight().id;
-
     if (!id) {
       console.warn('Flight does not have an ID.');
       id = '-1';

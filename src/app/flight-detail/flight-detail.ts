@@ -4,9 +4,29 @@ import { Router, RouterLink } from '@angular/router';
 import { LoadingService } from '../services/loading/loading-service';
 import { DatePipe, TitleCasePipe } from '@angular/common';
 import { SavedFlights } from '../services/saved-flights';
+import { MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle } from '@angular/material/card';
+import { MatChip, MatChipSet } from '@angular/material/chips';
+import { MatDivider } from '@angular/material/list';
+import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [RouterLink, DatePipe, TitleCasePipe],
+  imports: [
+    RouterLink,
+    DatePipe,
+    TitleCasePipe,
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardSubtitle,
+    MatCardContent,
+    MatChipSet,
+    MatChip,
+    MatDivider,
+    MatCardActions,
+    MatIcon,
+    MatButton,
+  ],
   selector: 'app-flight-detail',
   styleUrl: './flight-detail.css',
   templateUrl: './flight-detail.html',
