@@ -9,6 +9,7 @@
       <app-flight-list-item
         [flight]="flight"
         appConfirmDelete
+        [highlightColor]="flight.flight_status === 'active' ? '#7b90d4' : '#dbeafe'"
         (rightClicked)="onFlightRightClicked($event)"/>
     } @empty {
       <p>No flights to show yet.</p>
@@ -31,6 +32,7 @@
     @for (filteredFlight of filteredFlightList(); track filteredFlight.id) {
       <app-flight-list-item
         [flight]="filteredFlight"
+        [highlightColor]="filteredFlight.flight_status === 'active' ? '#7b90d4' : '#dbeafe'"
         (rightClicked)="onFlightRightClicked($event)"/>
     } @empty {
       <p>No {{ filterType() }} flights to show yet.</p>
@@ -42,6 +44,7 @@
     @for (savedFlight of savedFlightList(); track savedFlight.id) {
       <app-flight-list-item
         [flight]="savedFlight"
+        [highlightColor]="savedFlight.flight_status === 'active' ? '#7b90d4' : '#dbeafe'"
       />
     } @empty {
       <p>No saved flights to show yet.</p>

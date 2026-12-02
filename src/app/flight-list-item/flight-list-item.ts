@@ -12,6 +12,12 @@ import { ConfirmDelete } from '../directives/confirm-delete';
   selector: 'app-flight-list-item',
   styleUrl: './flight-list-item.css',
   templateUrl: './flight-list-item.html',
+  hostDirectives: [
+    {
+      directive: Highlight,
+      inputs: ['appHighlight: highlightColor']
+    },
+  ],
 })
 export class FlightListItem {
   flight = input.required<Flight>();
