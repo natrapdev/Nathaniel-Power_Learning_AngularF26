@@ -3,126 +3,125 @@
     {{ isEditMode() ? 'Edit Flight' : 'Add Flight' }}
   </h2>
 
-  <label>Flight Date:</label>
-  <input #firstField
-         formControlName="flight_date"
-         type="date"
-         [appHighlight]="flightForm.controls.flight_date.invalid ? '#fcb3b3' : ''" />
-  @if (flightForm.controls.flight_date.touched && flightForm.controls.flight_date.hasError('required')) {
-    <p class="error">Flight date is required.</p>
-  }
+  <mat-form-field appearance="outline">
+  <mat-label>Flight Date:</mat-label>
+    <input
+      matInput
+      #firstField
+      formControlName="flight_date"
+      type="date"
+      [appHighlight]="flightForm.controls.flight_date.invalid ? '#fcb3b3' : ''" />
+    <mat-hint>Select the scheduled date of the flight</mat-hint>
+    <mat-error>Flight date is required.</mat-error>
+  </mat-form-field>
 
-  <label>Flight Status:</label>
-  <select formControlName="flight_status">
-    <option value="scheduled">Scheduled</option>
-    <option value="active">Active</option>
-    <option value="cancelled">Cancelled</option>
-    <option value="incident">Incident</option>
-    <option value="landed">Landed</option>
-    <option value="diverted">Diverted</option>
-  </select>
+  <mat-form-field appearance="outline">
+    <mat-label>Flight Status</mat-label>
+    <mat-select formControlName="flight_status">
+      <mat-option value="scheduled">Scheduled</mat-option>
+      <mat-option value="active">Active</mat-option>
+      <mat-option value="cancelled">Cancelled</mat-option>
+      <mat-option value="incident">Incident</mat-option>
+      <mat-option value="landed">Landed</mat-option>
+      <mat-option value="diverted">Diverted</mat-option>
+    </mat-select>
+  </mat-form-field>
 
   <fieldset formGroupName="airline">
     <legend>Airline Info</legend>
 
-    <label>Airline Name:</label>
-    <input formControlName="name" type="text"
-           [appHighlight]="flightForm.get('airline.name')?.invalid ? '#fcb3b3' : ''" />
-    @if (flightForm.get('airline.name')?.touched && flightForm.get('airline.name')?.hasError('required')) {
-      <p class="error">Airline name is required.</p>
-    }
-    @else if (flightForm.get('airline.name')?.touched && flightForm.get('airline.name')?.hasError('whitespace')) {
-      <p class="error">Airline name cannot be whitespace.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Airline Name</mat-label>
+      <input matInput formControlName="name" type="text" />
+      @if (flightForm.get('airline.name')?.hasError('required')) {
+        <mat-error>Airline name is required.</mat-error>
+      } @else if (flightForm.get('airline.name')?.hasError('whitespace')) {
+        <mat-error>Airline name cannot be whitespace.</mat-error>
+      }
+    </mat-form-field>
 
-    <label>Airline IATA Code:</label>
-    <input formControlName="iata" type="text"
-           [appHighlight]="flightForm.get('airline.iata')?.invalid ? '#fcb3b3' : ''"
-    />
-    @if (flightForm.get('airline.iata')?.touched && flightForm.get('airline.iata')?.hasError('required')) {
-      <p class="error">Airline IATA code is required.</p>
-    } @else if (flightForm.get('airline.iata')?.touched && flightForm.get('airline.iata')?.hasError('minlength')) {
-      <p class="error">IATA must be at least 2 characters long.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Airline IATA Code</mat-label>
+      <input matInput formControlName="iata" type="text" />
+      @if (flightForm.get('airline.iata')?.hasError('required')) {
+        <mat-error>Airline IATA code is required.</mat-error>
+      } @else if (flightForm.get('airline.iata')?.hasError('minlength')) {
+        <mat-error>IATA must be at least 2 characters long.</mat-error>
+      }
+    </mat-form-field>
   </fieldset>
 
   <fieldset formGroupName="flight">
     <legend>Flight Identifier</legend>
 
-    <label>Flight Number:</label>
-    <input formControlName="number" type="text" />
+    <mat-form-field appearance="outline">
+      <mat-label>Flight Number</mat-label>
+      <input matInput formControlName="number" type="text" />
+    </mat-form-field>
 
-    <label>Flight IATA Code:</label>
-    <input formControlName="iata" type="text"
-           [appHighlight]="flightForm.get('flight.iata')?.invalid ? '#fcb3b3' : ''"
-    />
-    @if (flightForm.get('flight.iata')?.touched && flightForm.get('flight.iata')?.hasError('minlength')) {
-      <p class="error">IATA must be at least 2 characters long.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Flight IATA Code</mat-label>
+      <input matInput formControlName="iata" type="text" />
+      <mat-error>IATA must be at least 2 characters long.</mat-error>
+    </mat-form-field>
   </fieldset>
 
   <fieldset formGroupName="departure">
     <legend>Departure Details</legend>
 
-    <label>Departure Airport:</label>
-    <input formControlName="airport" type="text"
-           [appHighlight]="flightForm.get('departure.airport')?.invalid ? '#fcb3b3' : ''"
-    />
-    @if (flightForm.get('departure.airport')?.touched && flightForm.get('departure.airport')?.hasError('required')) {
-      <p class="error">Departure airport is required.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Departure Airport</mat-label>
+      <input matInput formControlName="airport" type="text" />
+      <mat-error>Departure airport is required.</mat-error>
+    </mat-form-field>
 
-    <label>Departure IATA:</label>
-    <input formControlName="iata" type="text"
-           [appHighlight]="flightForm.get('departure.iata')?.invalid ? '#fcb3b3' : ''"
-    />
-    @if (flightForm.get('departure.iata')?.touched && flightForm.get('departure.iata')?.hasError('minlength')) {
-      <p class="error">IATA must be at least 2 characters long.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Departure IATA</mat-label>
+      <input matInput formControlName="iata" type="text" />
+      <mat-error>IATA must be at least 2 characters long.</mat-error>
+    </mat-form-field>
 
-    <label>Scheduled Departure:</label>
-    <input formControlName="scheduled" type="datetime-local"
-           [appHighlight]="flightForm.get('departure.scheduled')?.invalid ? '#fcb3b3' : ''"
-    />
-    @if (flightForm.get('departure.scheduled')?.touched && flightForm.get('departure.scheduled')?.hasError('required')) {
-      <p class="error">Flight date is required.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Scheduled Departure</mat-label>
+      <input matInput formControlName="scheduled" type="datetime-local" />
+      <mat-error>Scheduled departure date and time is required.</mat-error>
+    </mat-form-field>
   </fieldset>
 
   <fieldset formGroupName="arrival">
     <legend>Arrival Details</legend>
 
-    <label>Arrival Airport:</label>
-    <input formControlName="airport" type="text"
-           [appHighlight]="flightForm.get('arrival.airport')?.invalid ? '#fcb3b3' : ''"
-    />
-    @if (flightForm.get('arrival.airport')?.touched && flightForm.get('arrival.airport')?.hasError('required')) {
-      <p class="error">Arrival airport is required.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Arrival Airport</mat-label>
+      <input matInput formControlName="airport" type="text" />
+      <mat-error>Arrival airport is required.</mat-error>
+    </mat-form-field>
 
-    <label>Arrival IATA:</label>
-    <input formControlName="iata" type="text"
-           [appHighlight]="flightForm.get('arrival.iata')?.invalid ? '#fcb3b3' : ''"
-    />
-    @if (flightForm.get('arrival.iata')?.touched && flightForm.get('arrival.iata')?.hasError('minlength')) {
-      <p class="error">IATA must be at least 2 characters long.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Arrival IATA</mat-label>
+      <input matInput formControlName="iata" type="text" />
+      <mat-error>IATA must be at least 2 characters long.</mat-error>
+    </mat-form-field>
 
-    <label>Scheduled Arrival:</label>
-    <input formControlName="scheduled" type="datetime-local"
-           [appHighlight]="flightForm.get('arrival.scheduled')?.invalid ? '#fcb3b3' : ''"
-    />
-    @if (flightForm.get('arrival.scheduled')?.touched && flightForm.get('arrival.scheduled')?.hasError('required')) {
-      <p class="error">Flight date is required.</p>
-    }
+    <mat-form-field appearance="outline">
+      <mat-label>Scheduled Arrival</mat-label>
+      <input matInput formControlName="scheduled" type="datetime-local" />
+      <mat-error>Scheduled arrival date and time is required.</mat-error>
+    </mat-form-field>
   </fieldset>
 
-  @if (flightForm.touched && flightForm.hasError("arrivalBeforeDeparture")) {
-    <p class="error">Arrival date cannot occur before departure date.</p>
+  @if (flightForm.hasError('arrivalBeforeDeparture')) {
+    <p class="form-level-error" role="alert">
+      Arrival date cannot occur before departure date.
+    </p>
   }
 
-  <button type="submit" [disabled]="flightForm.invalid">
-    {{ isEditMode() ? 'Save Changes' : 'Add' }}
-  </button>
+  <div class="form-actions">
+    <button matButton="filled" type="submit" [disabled]="flightForm.invalid">
+      {{ isEditMode() ? 'Save Changes' : 'Add' }}
+    </button>
+    <a matButton="outlined" routerLink="/flights">Cancel</a>
+  </div>
+
   <p class="disclaimer">NOTE: Changes are only saved locally.</p>
 </form>

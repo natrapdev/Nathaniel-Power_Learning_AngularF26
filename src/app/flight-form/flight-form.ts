@@ -6,8 +6,22 @@ import { noWhitespaceValidator } from './flight-whitespace-validator';
 import { flightDateValidator } from './flight-date-validator';
 import { Highlight } from '../directives/highlight';
 
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+
+
 @Component({
-  imports: [FormsModule, ReactiveFormsModule, Highlight],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    Highlight,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+  ],
   selector: 'app-flight-form',
   styleUrl: './flight-form.css',
   templateUrl: './flight-form.html',
