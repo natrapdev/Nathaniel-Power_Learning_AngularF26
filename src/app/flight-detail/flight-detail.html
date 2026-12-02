@@ -35,4 +35,7 @@
 
   <button type="button" (click)="goBack()">Back</button>
   <button [routerLink]="['/flights/edit', id()]">Edit</button>
+  <button type="button" (click)="toggleSave()">
+    {{ isFlightSaved() ? 'Unsave Flight' : 'Save Flight' }}
+  </button>
 </div>

@@ -1,5 +1,5 @@
 export interface Flight {
-  id?: string | number;
+  id: string;
   flight_date: string | null;
   flight_status: string | null;
   departure: {

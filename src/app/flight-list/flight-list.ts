@@ -1,13 +1,16 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { FlightListItem } from '../flight-list-item/flight-list-item';
 import { FlightListItemEvent } from '../flight-list-item/flight-list-item-event';
 import { FlightService } from '../services/flight';
 import { FlightApiService } from '../services/flight-api';
 import { LoadingService } from '../services/loading/loading-service';
 import { ConfirmDelete } from '../directives/confirm-delete';
+import { SavedFlights } from '../services/saved-flights';
+import { Flight } from '../shared/models/flight';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [FlightListItem, ConfirmDelete],
+  imports: [FlightListItem, ConfirmDelete, FormsModule],
   selector: 'app-flight-list',
   styleUrl: './flight-list.css',
   templateUrl: './flight-list.html',
@@ -15,6 +18,7 @@ import { ConfirmDelete } from '../directives/confirm-delete';
 export class FlightList {
   private flightService = inject(FlightService);
   private loadingService = inject(LoadingService);
+  private savedService = inject(SavedFlights);
 
   isLoading = this.loadingService.isLoading;
 
@@ -24,6 +28,19 @@ export class FlightList {
   filteredFlightList = this.flightService.filteredFlightList;
   filteredFlightCount = this.flightService.filteredFlightCount;
 
+  savedFlightList = computed(() => {
+    const flights = this.flightList();
+    return this.savedService
+      .savedIds()
+      .map((id) => flights.find((f) => f.id == id))
+      .filter((f): f is Flight => f !== undefined);
+  });
+
+  savedFlightCount = computed(() => this.savedFlightList().length);
+
+  onFilterChange(status: string) {
+    this.flightService.setFilterType(status);
+  }
   onFlightRightClicked(event: FlightListItemEvent) {
     console.log(event);
 

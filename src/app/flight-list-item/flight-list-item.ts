@@ -29,7 +29,7 @@ export class FlightListItem {
 
     if (!id) {
       console.warn('Flight does not have an ID.');
-      id = -1;
+      id = '-1';
     }
 
     this.rightClicked.emit({

@@ -32,7 +32,7 @@ export class FlightApiService {
         next: (list) => {
           const processedList = list.map((flight, index) => ({
             ...flight,
-              id: crypto.randomUUID()
+            id: `${flight.flight_date ?? 'nodate'}-${flight.flight?.iata || flight.flight?.number}`,
           }));
           this.flights.set(processedList);
         },

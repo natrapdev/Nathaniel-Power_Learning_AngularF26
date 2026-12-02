@@ -17,7 +17,7 @@ export class FlightForm {
   private service = inject(FlightService);
   private router = inject(Router);
 
-  id = input<string | number>();
+  id = input<string>();
   flight = computed(() => this.service.flightList().find((a) => a.id == this.id()));
 
   isEditMode = computed(() => !!this.id());
@@ -90,7 +90,7 @@ export class FlightForm {
       this.service.updateFlight({ id: this.id()!, ...value });
     } else {
       this.service.addFlight({
-        id: Date.now(),
+        id: Date.now().toString(),
         ...value,
       });
     }

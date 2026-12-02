@@ -1,18 +1,20 @@
 import { Service, signal, computed, effect, inject } from '@angular/core';
 import { Flight } from '../shared/models/flight';
 import { FLIGHT_CONFIG } from '../config/flight.config';
+import { SavedFlights } from './saved-flights';
 
 @Service()
 export class FlightService {
   private config = inject(FLIGHT_CONFIG);
   protected flights = signal<Flight[]>([]);
+  private saved = inject(SavedFlights);
 
   flightList = this.flights.asReadonly();
   flightCount = computed(() => this.flightList().length);
 
-  filterType = this.config.defaultStatus;
+  filterType = this.saved.statusFilter;
   filteredFlightList = computed(() =>
-    this.flightList().filter((a) => a.flight_status === this.filterType),
+    this.flightList().filter((a) => a.flight_status === this.filterType()),
   );
   filteredFlightCount = computed(() => this.filteredFlightList().length);
 
@@ -20,6 +22,10 @@ export class FlightService {
     effect(() => {
       console.log('Flight count is now', this.flightCount());
     });
+  }
+
+  setFilterType(status: string) {
+    this.saved.setStatusFilter(status);
   }
 
   addFlight(newFlight: Flight) {

@@ -8,7 +8,7 @@ export class MockFlightService extends FlightService {
     super();
     this.flights.set([
       {
-        id: 1,
+        id: '1',
         flight_date: '2026-10-11',
         flight_status: 'scheduled',
         departure: {
@@ -33,7 +33,7 @@ export class MockFlightService extends FlightService {
         },
       },
       {
-        id: 2,
+        id: '2',
         flight_date: '2026-11-11',
         flight_status: 'active',
         departure: {
@@ -58,7 +58,7 @@ export class MockFlightService extends FlightService {
         },
       },
       {
-        id: 3,
+        id: '3',
         flight_date: '2026-11-11',
         flight_status: 'landed',
         departure: {

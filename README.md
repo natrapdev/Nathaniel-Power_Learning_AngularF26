@@ -92,3 +92,6 @@ All secondary route components utilize loadComponent so they are split into sepa
 ## Lifecycle
 When reading `this.id()` in the constructor, it threw an input required error since signal inputs are not available in constructors.
 Navigating away from the flight detail page calls `ngOnDestroy`, destroying the component instance when you leave its route.
+
+## localStorage
+User-generated information is stored in `localStorage`. Saved flights, filters, are held locally. One thing that must never be held in localStorage are API keys since they would be accessible to the user.

@@ -15,14 +15,36 @@
     }
   </div>
 
-  <h2>{{ filterType }} Flights ({{ filteredFlightCount() }})</h2>
+  <h2>{{ filterType() }} Flights ({{ filteredFlightCount() }})</h2>
+
+  <label for="status-filter">Filter by status:</label>
+  <select id="status-filter" [ngModel]="filterType()" (ngModelChange)="onFilterChange($event)">
+    <option value="active">Active</option>
+    <option value="scheduled">Scheduled</option>
+    <option value="landed">Landed</option>
+    <option value="cancelled">Cancelled</option>
+    <option value="incident">Incident</option>
+    <option value="diverted">Diverted</option>
+  </select>
+
   <div class="filtered-flight-list">
     @for (filteredFlight of filteredFlightList(); track filteredFlight.id) {
       <app-flight-list-item
         [flight]="filteredFlight"
         (rightClicked)="onFlightRightClicked($event)"/>
     } @empty {
-      <p>No {{ filterType }} flights to show yet.</p>
+      <p>No {{ filterType() }} flights to show yet.</p>
+    }
+  </div>
+
+  <h2>Saved Flights ({{ savedFlightCount() }})</h2>
+  <div class="saved-flight-list">
+    @for (savedFlight of savedFlightList(); track savedFlight.id) {
+      <app-flight-list-item
+        [flight]="savedFlight"
+      />
+    } @empty {
+      <p>No saved flights to show yet.</p>
     }
   </div>
 }

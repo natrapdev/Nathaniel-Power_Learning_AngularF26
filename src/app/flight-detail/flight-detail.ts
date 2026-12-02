@@ -3,6 +3,7 @@ import { FlightService } from '../services/flight';
 import { Router, RouterLink } from '@angular/router';
 import { LoadingService } from '../services/loading/loading-service';
 import { DatePipe, TitleCasePipe } from '@angular/common';
+import { SavedFlights } from '../services/saved-flights';
 
 @Component({
   imports: [RouterLink, DatePipe, TitleCasePipe],
@@ -13,6 +14,7 @@ import { DatePipe, TitleCasePipe } from '@angular/common';
 export class FlightDetail {
   id = input.required<string>();
   private router = inject(Router);
+  private saveService = inject(SavedFlights);
 
   private openTime = 0;
   private flightInfo = '';
@@ -21,6 +23,19 @@ export class FlightDetail {
   loadingService = inject(LoadingService);
 
   flight = computed(() => this.service.flightList().find((a) => a.id == this.id()));
+
+  readonly isFlightSaved = computed(() => {
+    const current = this.flight();
+    return current ? this.saveService.isSaved(current.id) : false;
+  });
+
+  toggleSave() {
+    const flight = this.flight();
+
+    if (flight) {
+      this.saveService.toggle(flight.id);
+    }
+  }
 
   goBack(): void {
     this.router.navigate(['flights']);
