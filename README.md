@@ -95,3 +95,7 @@ Navigating away from the flight detail page calls `ngOnDestroy`, destroying the 
 
 ## localStorage
 User-generated information is stored in `localStorage`. Saved flights, filters, are held locally. One thing that must never be held in localStorage are API keys since they would be accessible to the user.
+
+## Angular Material
+### HEX colour
+I choose `#1991CF` as my HEX colour, as that is the colour of the sky, fitting the theme of flying.

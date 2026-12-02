@@ -1,0 +1,15 @@
+/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use '../theme-colors' as flight-theme;
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((
+    color: (
+      primary: flight-theme.$primary-palette,
+      tertiary: flight-theme.$tertiary-palette
+    ),
+    typography: Roboto,
+    density: 0
+  ));
+}

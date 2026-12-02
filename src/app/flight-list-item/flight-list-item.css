@@ -1,4 +1,13 @@
 .flight-card {
-  border: 2px solid black;
   text-align: center;
+}
+
+:host {
+  display: block;
+  margin-bottom: 12px;
+  border-radius: 12px;
+
+  background-color: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  border: 1px solid var(--mat-sys-outline-variant);
 }

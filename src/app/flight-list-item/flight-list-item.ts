@@ -8,7 +8,7 @@ import { Highlight } from '../directives/highlight';
 import { ConfirmDelete } from '../directives/confirm-delete';
 
 @Component({
-  imports: [RouterLink, FlightRoutePipe, FlightStatusPipe, Highlight, ConfirmDelete],
+  imports: [RouterLink, FlightRoutePipe, FlightStatusPipe, ConfirmDelete],
   selector: 'app-flight-list-item',
   styleUrl: './flight-list-item.css',
   templateUrl: './flight-list-item.html',
@@ -23,12 +23,6 @@ export class FlightListItem {
   flight = input.required<Flight>();
 
   rightClicked = output<FlightListItemEvent>();
-
-  flightClicked(event: MouseEvent): void {
-    event.preventDefault();
-
-    this.flightRightClicked()
-  }
 
   flightRightClicked() {
     let id = this.flight().id;
