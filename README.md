@@ -111,3 +111,6 @@ I choose `#1991CF` as my HEX colour, as that is the colour of the sky, fitting t
 | 6 | mat-chip-set, mat-chip | flight-detail                        |
 | 7 | mat-divider            | flight-detail                        |
 | 8 | matTooltip             | flight-detail                        |
+
+### Paginator approach
+I used a server-side approach as AviationStack contains `limit` and `offset` params, making it capable of supporting paging on the server-side. 

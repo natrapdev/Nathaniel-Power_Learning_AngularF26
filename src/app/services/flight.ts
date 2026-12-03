@@ -2,6 +2,7 @@ import { Service, signal, computed, effect, inject } from '@angular/core';
 import { Flight } from '../shared/models/flight';
 import { FLIGHT_CONFIG } from '../config/flight.config';
 import { SavedFlights } from './saved-flights';
+import { PageEvent } from '@angular/material/paginator';
 
 @Service()
 export class FlightService {
@@ -17,6 +18,10 @@ export class FlightService {
     this.flightList().filter((a) => a.flight_status === this.filterType()),
   );
   filteredFlightCount = computed(() => this.filteredFlightList().length);
+
+  pageIndex = signal(0);
+  pageSize = signal(10);
+  readonly pageSizes = [10, 20, 40];
 
   constructor() {
     effect(() => {
@@ -40,5 +45,14 @@ export class FlightService {
 
   updateFlight(updated: Flight) {
     this.flights.update((list) => list.map((a) => (a.id == updated.id ? { ...a, ...updated } : a)));
+  }
+
+  onPage(e: PageEvent) {
+    this.pageIndex.set(e.pageIndex);
+    this.pageSize.set(e.pageSize);
+  }
+
+  resetPage() {
+    this.pageIndex.set(0);
   }
 }

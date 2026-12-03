@@ -15,6 +15,17 @@
       <p>No flights to show yet.</p>
     }
   </div>
+}
+
+<mat-paginator
+  [length]="total()"
+  [pageIndex]="flightService.pageIndex()"
+  [pageSize]="flightService.pageSize()"
+  [pageSizeOptions]="[10, 20, 40]"
+  [showFirstLastButtons]="true"
+  [disabled]="isLoading()"
+  (page)="flightService.onPage($event)"
+  aria-label="Select page of flights" />
 
   <h2>{{ filterType() }} Flights ({{ filteredFlightCount() }})</h2>
 
@@ -51,4 +62,4 @@
       <p>No saved flights to show yet.</p>
     }
   </div>
-}
+
